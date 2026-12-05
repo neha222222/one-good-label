@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <title>One Good Label</title>
+  <meta name="description" content="Read one everyday message and give it the right label. One short task each day.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✓</span><span>One Good Label</span></div>
+    <button id="language" class="language" type="button" lang="hi" aria-label="Read in Hindi">हिन्दी</button>
+  </header>
+  <main>
+    <header class="intro">
+      <p class="day-label" id="date"></p>
+      <h1 id="title">One message. One label.</h1>
+      <p id="description">Read a short message and choose the label that best describes it.</p>
+    </header>
+    <section class="task" aria-labelledby="task-title">
+      <header class="task-heading">
+        <h2 id="task-title">Today's task</h2>
+        <span id="reward-badge" class="reward-badge">+20 points</span>
+      </header>
+      <blockquote id="prompt"></blockquote>
+      <form id="answer-form">
+        <fieldset>
+          <legend id="legend">What is this message doing?</legend>
+          <div id="choices" class="choices"></div>
+        </fieldset>
+        <button id="submit" type="submit" class="primary" disabled>Check answer</button>
+      </form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
+      <p id="return-note" class="return-note" hidden></p>
+    </section>
+    <section class="progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">Your progress</h2>
+      <dl>
+        <div><dt id="points-label">Total points</dt><dd id="points">0</dd></div>
+        <div><dt id="streak-label">Day streak</dt><dd id="streak">0</dd></div>
+      </dl>
+      <p id="storage-note">Progress is saved on this device. Points have no cash value.</p>
+    </section>
+  </main>
+</body>
+</html>
